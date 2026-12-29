@@ -1,43 +1,27 @@
 # Roozbani Daily Manager
 
-A full-stack daily-management application developed as a software-engineering project. The repository includes the application layer, database schema/migrations, modular business logic, environment templates, and supporting documentation.
+The app combines a daily task dashboard with a separate PhD planning page. It runs locally with Vite and uses Drizzle migrations for Cloudflare D1.
 
-## Structure
+| Feature | Interface | Server |
+| --- | --- | --- |
+| Daily tasks | [Dashboard](app/page.tsx) | [Dashboard data](app/api/dashboard/route.ts) · [Tasks](app/api/tasks/route.ts) |
+| Research planning | [PhD page](app/phd/page.tsx) | [Planning actions](app/api/phd/actions/route.ts) |
+| Service status | [Worker configuration](wrangler.jsonc) | [Health check](app/api/health/route.ts) |
 
-- `app/` — application routes and UI
-- `modules/` — feature modules
-- `lib/` — shared utilities
-- `db/` and `drizzle/` — database integration and migrations
-- `docs/` — project documentation
-
-## Engineering Focus
-
-The project demonstrates application architecture, typed database access, environment-specific configuration, modular feature development, and deployment-oriented organization.
-
-## Setup
-
-Use the example environment files as templates, install the Node.js dependencies, configure the database, and follow the project scripts defined in `package.json`.
-
-## Portfolio Context
-
-This repository is included to show broader software-engineering experience alongside my AI and computer-vision research projects.
-
-
-## Goal
-
-The application brings recurring daily work, persistence, and operational configuration into one modular web project suitable for local use and Cloudflare deployment.
-
-## Installation
+## Local setup
 
 ```bash
 npm ci
 cp .dev.vars.example .dev.vars
+```
+
+Set development values in `.dev.vars`, then initialise the local database.
+
+```bash
 npm run db:migrate:local
 npm run dev
 ```
 
-Fill the local variables with development-only values. Production credentials belong in Cloudflare secrets rather than tracked files.
+## Verification
 
-## Working with the Repository
-
-Routes and UI live under `app/`, feature logic under `modules/`, shared code under `lib/`, and schema/migrations under `db/` and `drizzle/`. Use `npm run typecheck`, `npm run lint`, and `npm test` before deployment. Remote migrations and `npm run deploy` affect the configured Cloudflare account, so verify `wrangler.jsonc` and the target D1 database first.
+Run `npm run typecheck` and `npm run lint` for static checks. `npm test` builds the app and runs the [rendered HTML tests](tests/rendered-html.test.mjs). The [package scripts](package.json) distinguish local migrations from remote ones. Check the target Cloudflare account and database before running a remote migration or deploy.
